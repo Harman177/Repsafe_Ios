@@ -7,7 +7,7 @@
 
 
 import Foundation
-
+//Equipemnts used in these exercises and the available equipments entered by the user will be matched given.
 enum Equipment: String, Codable, CaseIterable {
     case sturdyChair, clearWall, gripShoes
 }
