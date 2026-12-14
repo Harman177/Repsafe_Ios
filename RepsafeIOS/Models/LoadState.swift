@@ -8,7 +8,7 @@
 import Foundation
 
 /// A reusable enum to manage screen loading states inside ViewModels.
-enum LoadState<Value: Equatable>: Equatable {
+enum LoadState<Value> {
     case idle
     case loading
     case loaded(Value)
@@ -21,4 +21,17 @@ enum LoadState<Value: Equatable>: Equatable {
         }
         return nil
     }
-}
+    
+    var isLoading: Bool {
+        if case .loading = self {return true}
+            return false}
+        
+    var errorMessage: String?   {
+        if case .failed(let message) = self {return message }
+            return nil
+        }
+        
+    }
+
+extension LoadState: Equatable where Value: Equatable {}
+extension LoadState: Sendable where Value: Sendable {}

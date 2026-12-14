@@ -32,7 +32,7 @@ enum Feeling: String, Codable {
 
 // MARK: - Persisted Exercise Log Inside a Workout
 
-struct WorkoutExercise: Codable, Identifiable {
+struct WorkoutExercise: Codable, Identifiable, Equatable {
     let id: UUID
     let exerciseID: String           // References static Exercise catalog (e.g., "chair-squat")
     var sets: Int                    // Target sets (e.g., 3)
@@ -45,7 +45,7 @@ struct WorkoutExercise: Codable, Identifiable {
 
 // MARK: - Complete Persisted Workout & History Record
 
-struct Workout: Codable, Identifiable {
+struct Workout: Codable, Identifiable, Equatable{
     // 1. Identity & Ownership
     let id: UUID
     let userID: UUID

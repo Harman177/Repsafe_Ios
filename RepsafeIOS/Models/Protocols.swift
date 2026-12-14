@@ -43,3 +43,4 @@ protocol WatchService: Sendable {
     func heartRateUpdates() -> AsyncStream<Int>
     func connect() async throws
 }
+
