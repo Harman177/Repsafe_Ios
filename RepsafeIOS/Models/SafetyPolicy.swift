@@ -40,12 +40,24 @@ enum Readiness: Equatable {
         if case .reading(_, let band) = self { return band }
         return nil
     }
+    
+    var needsFreshReading: Bool {
+            if case .baseline = self { return true }
+            return false
+        }
+
+        /// True if there is an older reading in history that is now past the 24h window.
+    var hasStaleReading: Bool {
+            if case .baseline(let last) = self { return last != nil }
+            return false
+        }
 
     /// Only a crisis reading blocks training.
     var allowsTraining: Bool { band != .crisis }
 }
 
 struct SafetyPolicy {
+    static let defaultMaxReadingAge: TimeInterval = 24 * 60 * 60
 
     // MARK: Blood pressure (mmHg). Each value is where that band STARTS.
 
@@ -68,12 +80,12 @@ struct SafetyPolicy {
     /// Added to the rest timer when the heart rate has not recovered.
     var extraRestSeconds = 30
 
-    // MARK: Not in the evidence document
+  
 
-    /// How long a BP reading stays usable. The document does not say, so you decide.
+    /// How long a BP reading stays usable. For test we are passing a number otherwise not needed.
     let maxReadingAge: TimeInterval
 
-    init(maxReadingAge: TimeInterval) {
+    init(maxReadingAge: TimeInterval = SafetyPolicy.defaultMaxReadingAge) {
         self.maxReadingAge = maxReadingAge
     }
 
